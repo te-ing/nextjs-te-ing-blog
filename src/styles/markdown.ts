@@ -21,7 +21,6 @@ export const markdownStyles = {
   // 코드 블록 스타일
   pre: 'bg-gray-100 rounded-lg p-4 mb-4 overflow-x-auto',
   code: 'font-mono text-sm',
-  'inline-code': 'bg-gray-100 rounded px-1 py-0.5 text-sm font-mono',
 
   // 인용구 스타일
   blockquote:

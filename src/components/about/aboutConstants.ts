@@ -14,7 +14,6 @@ import howClaudeCodeWorks from '../../../public/images/about/how-claude-code-wor
 import llmParametersPost from '../../../public/images/about/llm-parameters-post.webp';
 import highlightjsPr from '../../../public/images/about/highlightjs-pr.webp';
 import wafflebasePr from '../../../public/images/about/wafflebase-pr.webp';
-import blogWriteIngCode from '../../../public/images/about/blog-write-ing-code.webp';
 
 export interface CareerProject {
   title: string;

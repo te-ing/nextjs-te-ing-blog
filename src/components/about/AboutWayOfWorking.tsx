@@ -1,4 +1,4 @@
-import { WAY_OF_WORKING } from './aboutContants';
+import { WAY_OF_WORKING } from './aboutConstants';
 import PortfolioImage from './PortfolioImage';
 
 const EXTERNAL_LINK_CLASS =

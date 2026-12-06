@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
-import { CONTACT_LINKS, type ContactLink } from './aboutContants';
+import { CONTACT_LINKS, type ContactLink } from './aboutConstants';
 
 interface AboutContactProps {
   links?: ContactLink[];

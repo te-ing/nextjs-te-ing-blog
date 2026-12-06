@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { PROJECTS } from './aboutContants';
+import { PROJECTS } from './aboutConstants';
 import PortfolioImage from './PortfolioImage';
 import CodeBlock from './CodeBlock';
 import FlowDiagram from './FlowDiagram';

@@ -3,7 +3,7 @@ import AboutSection from '@/components/about/AboutSection';
 import AboutCareer from '@/components/about/AboutCareer';
 import AboutFeaturedPosts from '@/components/about/AboutFeaturedPosts';
 import AboutContact from '@/components/about/AboutContact';
-import { CONTACT_LINKS } from '@/components/about/aboutContants';
+import { CONTACT_LINKS } from '@/components/about/aboutConstants';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {

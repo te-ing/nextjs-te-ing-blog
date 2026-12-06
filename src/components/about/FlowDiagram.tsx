@@ -1,4 +1,4 @@
-import type { DiagramEndpoint, ProjectDiagram } from './aboutContants';
+import type { DiagramEndpoint, ProjectDiagram } from './aboutConstants';
 
 const LABEL_CLASS = 'text-[11px] tracking-wider uppercase text-gray-400';
 

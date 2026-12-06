@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { PortfolioImage as PortfolioImageData } from './aboutContants';
+import type { PortfolioImage as PortfolioImageData } from './aboutConstants';
 
 interface PortfolioImageProps {
   image: PortfolioImageData;

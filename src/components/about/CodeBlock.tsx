@@ -3,7 +3,7 @@ import javascript from 'highlight.js/lib/languages/javascript';
 import typescript from 'highlight.js/lib/languages/typescript';
 import xml from 'highlight.js/lib/languages/xml';
 import { markdownStyles } from '@/styles/markdown';
-import type { ProjectCode } from './aboutContants';
+import type { ProjectCode } from './aboutConstants';
 
 hljs.registerLanguage('javascript', javascript);
 hljs.registerLanguage('typescript', typescript);

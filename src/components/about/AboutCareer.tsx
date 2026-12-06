@@ -1,4 +1,4 @@
-import { CAREER } from './aboutContants';
+import { CAREER } from './aboutConstants';
 
 export default function AboutCareer() {
   return (

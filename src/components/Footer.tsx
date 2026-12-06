@@ -3,7 +3,7 @@ export default function Footer() {
     <footer className="border-t border-gray-200 print:hidden">
       <div className="max-w-[1024px] mx-auto px-4 py-6">
         <div className="flex justify-center items-center space-x-4">
-          <p className="text-gray-500">© 2025 Write-ing Code</p>
+          <p className="text-gray-500">© {new Date().getFullYear()} Write-ing Code</p>
           <span className="text-gray-300">|</span>
           <a
             href="https://github.com/te-ing"
