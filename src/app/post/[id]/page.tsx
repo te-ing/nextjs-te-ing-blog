@@ -7,6 +7,7 @@ import Layout from '@/components/Layout';
 import MarkdownContent from '@/components/MarkdownContent';
 import RecommendedPosts from '@/components/RecommendedPosts';
 import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import GiscusComments from '@/components/GiscusComments';
 import { SITE_URL } from '@/config/site';
 
@@ -22,6 +23,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const article = await getArticleData(id);
+  if (!article) notFound();
 
   return {
     title: article.title,
@@ -52,6 +54,7 @@ export default async function ArticlePage({
 }) {
   const { id } = await params;
   const article = await getArticleData(id);
+  if (!article) notFound();
   const recommendedArticles = getRecommendedArticles(id);
 
   const jsonLd = {

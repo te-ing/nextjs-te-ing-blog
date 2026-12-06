@@ -114,32 +114,25 @@ function sanitizeFileName(fileName: string): string {
   return encodeURIComponent(fileName);
 }
 
-function findArticleFile(baseName: string): { fullPath: string; isMdx: boolean; isFolder: boolean } | null {
-  // 1. 폴더 기반 구조 확인
-  const folderPath = path.join(articlesDirectory, baseName);
-  if (fs.existsSync(folderPath) && fs.statSync(folderPath).isDirectory()) {
-    const mdxPath = path.join(folderPath, 'index.mdx');
-    const mdPath = path.join(folderPath, 'index.md');
+function findArticleFile(
+  baseName: string
+): { relativePath: string; isMdx: boolean; isFolder: boolean } | null {
+  // URL에서 온 값이므로 articles 폴더 밖의 경로를 가리키지 못하게 한다.
+  if (baseName !== path.basename(baseName)) return null;
 
-    if (fs.existsSync(mdxPath)) {
-      return { fullPath: mdxPath, isMdx: true, isFolder: true };
-    }
-    if (fs.existsSync(mdPath)) {
-      return { fullPath: mdPath, isMdx: false, isFolder: true };
-    }
-  }
+  // 폴더 기반 구조를 먼저, 단일 파일 구조를 그다음에 확인한다.
+  const candidates = [
+    { relativePath: path.join(baseName, 'index.mdx'), isMdx: true, isFolder: true },
+    { relativePath: path.join(baseName, 'index.md'), isMdx: false, isFolder: true },
+    { relativePath: `${baseName}.mdx`, isMdx: true, isFolder: false },
+    { relativePath: `${baseName}.md`, isMdx: false, isFolder: false },
+  ];
 
-  // 2. 단일 파일 구조 확인
-  const mdxPath = path.join(articlesDirectory, `${baseName}.mdx`);
-  const mdPath = path.join(articlesDirectory, `${baseName}.md`);
-
-  if (fs.existsSync(mdxPath)) {
-    return { fullPath: mdxPath, isMdx: true, isFolder: false };
-  }
-  if (fs.existsSync(mdPath)) {
-    return { fullPath: mdPath, isMdx: false, isFolder: false };
-  }
-  return null;
+  return (
+    candidates.find(({ relativePath }) =>
+      fs.existsSync(path.join(articlesDirectory, relativePath))
+    ) ?? null
+  );
 }
 
 function desanitizeFileName(sanitizedId: string): string {
@@ -155,25 +148,12 @@ function extractDateFromFileName(fileName: string): string {
   return dateStr;
 }
 
-export async function renderMarkdownToHtml(markdown: string): Promise<string> {
-  const processedContent = await remark()
-    .use(gfm)
-    .use(remarkRehype)
-    .use(rehypeHighlight)
-    .use(rehypeStringify)
-    .process(markdown);
-
-  return processedContent.toString();
-}
-
 /**
- * GitHub 편집기로 쓴 마크다운을 HTML로 변환한다.
- * GitHub는 붙여 넣은 이미지를 `<img>` 태그로 넣기도 하므로 본문의 HTML을 살리되,
- * 외부에서 작성된 내용이라 허용된 태그·속성만 통과시킨다.
+ * 마크다운을 HTML로 변환한다.
+ * 본문에 직접 쓴 `<br />`, `<img>` 같은 HTML을 살리되, 허용된 태그·속성만 통과시킨다.
+ * (Logs는 GitHub Discussions에서 오는 외부 입력이고, 포스트는 초안용 HTML 주석이 노출되면 안 된다.)
  */
-export async function renderGithubMarkdownToHtml(
-  markdown: string
-): Promise<string> {
+export async function renderMarkdownToHtml(markdown: string): Promise<string> {
   const processedContent = await remark()
     .use(gfm)
     .use(remarkRehype, { allowDangerousHtml: true })
@@ -194,16 +174,19 @@ export function getAllArticleIds() {
   });
 }
 
-export async function getArticleData(id: string): Promise<Article> {
+/** 해당 id의 글이 없으면 null을 반환한다. */
+export async function getArticleData(id: string): Promise<Article | null> {
   const originalId = desanitizeFileName(id);
   const fileInfo = findArticleFile(originalId);
 
-  if (!fileInfo) {
-    throw new Error(`Article not found: ${originalId}`);
-  }
+  if (!fileInfo) return null;
 
-  const { fullPath, isMdx, isFolder } = fileInfo;
-  const fileContents = fs.readFileSync(fullPath, 'utf8');
+  const { relativePath, isMdx, isFolder } = fileInfo;
+  // 경로를 articles 폴더로 한정해야 Turbopack이 프로젝트 전체를 서버 번들에 포함하지 않는다.
+  const fileContents = fs.readFileSync(
+    path.join(articlesDirectory, relativePath),
+    'utf8'
+  );
   const { data, content } = matter(fileContents);
   const fileDate = extractDateFromFileName(originalId);
 
@@ -320,20 +303,13 @@ export function getRecommendedArticles(
     (article) => article.id === decodedCurrentId
   );
 
-  if (!currentArticle) {
-    console.log('Current article not found');
-    return [];
-  }
+  // 비공개 글은 getAllArticles에 없으므로 추천 목록을 만들지 않는다.
+  if (!currentArticle) return [];
 
   // 현재 포스트를 제외한 나머지 포스트들
   const otherArticles = allArticles.filter(
     (article) => article.id !== decodedCurrentId
   );
-
-  if (otherArticles.length === 0) {
-    console.log('No other articles found');
-    return [];
-  }
 
   // 태그 유사도와 날짜 차이를 기준으로 점수 계산
   const scoredArticles = otherArticles.map((article) => {
