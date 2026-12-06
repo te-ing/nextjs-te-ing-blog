@@ -4,6 +4,8 @@ import matter from 'gray-matter';
 import { remark } from 'remark';
 import remarkRehype from 'remark-rehype';
 import rehypeHighlight from 'rehype-highlight';
+import rehypeRaw from 'rehype-raw';
+import rehypeSanitize from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
 import { featuredArticles } from '@/config/featured-articles';
 import gfm from 'remark-gfm';
@@ -157,6 +159,27 @@ export async function renderMarkdownToHtml(markdown: string): Promise<string> {
   const processedContent = await remark()
     .use(gfm)
     .use(remarkRehype)
+    .use(rehypeHighlight)
+    .use(rehypeStringify)
+    .process(markdown);
+
+  return processedContent.toString();
+}
+
+/**
+ * GitHub 편집기로 쓴 마크다운을 HTML로 변환한다.
+ * GitHub는 붙여 넣은 이미지를 `<img>` 태그로 넣기도 하므로 본문의 HTML을 살리되,
+ * 외부에서 작성된 내용이라 허용된 태그·속성만 통과시킨다.
+ */
+export async function renderGithubMarkdownToHtml(
+  markdown: string
+): Promise<string> {
+  const processedContent = await remark()
+    .use(gfm)
+    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(rehypeRaw)
+    // 하이라이팅이 붙이는 클래스가 걸러지지 않도록 sanitize를 먼저 한다.
+    .use(rehypeSanitize)
     .use(rehypeHighlight)
     .use(rehypeStringify)
     .process(markdown);

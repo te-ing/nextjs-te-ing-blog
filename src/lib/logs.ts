@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import { renderMarkdownToHtml } from '@/lib/markdown';
+import { renderGithubMarkdownToHtml } from '@/lib/markdown';
 
 const GITHUB_GRAPHQL_URL = 'https://api.github.com/graphql';
 const REPOSITORY_OWNER = 'te-ing';
@@ -156,7 +156,7 @@ async function toLog(discussion: DiscussionNode): Promise<Log> {
   return {
     number: discussion.number,
     title: discussion.title,
-    contentHtml: await renderMarkdownToHtml(discussion.body),
+    contentHtml: await renderGithubMarkdownToHtml(discussion.body),
     excerpt: discussion.bodyText.replace(/\s+/g, ' ').trim(),
     createdAt: discussion.createdAt,
     monthKey: `${year}-${month}`,
