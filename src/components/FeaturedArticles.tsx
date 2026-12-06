@@ -6,7 +6,7 @@ export default function FeaturedArticles() {
 
   return (
     <section className="max-w-[1024px] mx-auto px-4">
-      <h2 className="text-2xl font-bold mb-6">Featured articles</h2>
+      <h2 className="text-2xl font-bold mb-6">Featured Articles</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {featuredArticles.map((article) => (
           <Link key={article.id} href={`/post/${article.id}`} className="block">
