@@ -44,15 +44,15 @@ export function LiveCodeBlock({
     : code;
 
   return (
-    <div className="my-6 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div className="my-6 rounded-lg border border-gray-200 overflow-hidden">
       <LiveProvider
         code={wrappedCode}
         scope={scope}
         noInline={noInline}
         theme={theme}
       >
-        <div className="border-b border-gray-200 dark:border-gray-700">
-          <div className="px-3 py-2 text-xs font-medium text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 flex items-center justify-between">
+        <div className="border-b border-gray-200">
+          <div className="px-3 py-2 text-xs font-medium text-gray-500 bg-gray-50 flex items-center justify-between">
             <span>코드 편집기</span>
             <span className="text-gray-400">{language.toUpperCase()}</span>
           </div>
@@ -69,15 +69,15 @@ export function LiveCodeBlock({
         </div>
 
         <div>
-          <div className="px-3 py-2 text-xs font-medium text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+          <div className="px-3 py-2 text-xs font-medium text-gray-500 bg-gray-50 border-b border-gray-200">
             미리보기
           </div>
-          <div className="p-4 bg-white dark:bg-gray-900 min-h-[100px]">
+          <div className="p-4 bg-white min-h-[100px]">
             <LivePreview />
           </div>
         </div>
 
-        <LiveError className="px-4 py-3 text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 border-t border-red-200 dark:border-red-800" />
+        <LiveError className="px-4 py-3 text-sm text-red-600 bg-red-50 border-t border-red-200" />
       </LiveProvider>
     </div>
   );

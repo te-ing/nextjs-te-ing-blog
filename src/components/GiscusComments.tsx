@@ -1,7 +1,6 @@
 'use client';
 
 import Giscus from '@giscus/react';
-import { useTheme } from 'next-themes';
 
 interface GiscusCommentsProps {
   /** 지정하면 경로 대신 해당 번호의 Discussion에 직접 연결한다. */
@@ -11,7 +10,6 @@ interface GiscusCommentsProps {
 export default function GiscusComments({
   discussionNumber,
 }: GiscusCommentsProps) {
-  const { theme } = useTheme();
   const isMappedByNumber = discussionNumber !== undefined;
 
   return (
@@ -22,15 +20,11 @@ export default function GiscusComments({
       category="Post"
       categoryId="DIC_kwDOOeQi_M4CplKk"
       mapping={isMappedByNumber ? 'number' : 'pathname'}
-      term={
-        isMappedByNumber
-          ? String(discussionNumber)
-          : 'Welcome to @giscus/react component!'
-      }
+      term={isMappedByNumber ? String(discussionNumber) : undefined}
       reactionsEnabled="1"
       emitMetadata="0"
       inputPosition="bottom"
-      theme={theme === 'dark' ? 'dark' : 'light'}
+      theme="light"
       lang="ko"
       loading="lazy"
     />
