@@ -153,6 +153,17 @@ function extractDateFromFileName(fileName: string): string {
   return dateStr;
 }
 
+export async function renderMarkdownToHtml(markdown: string): Promise<string> {
+  const processedContent = await remark()
+    .use(gfm)
+    .use(remarkRehype)
+    .use(rehypeHighlight)
+    .use(rehypeStringify)
+    .process(markdown);
+
+  return processedContent.toString();
+}
+
 export function getAllArticleIds() {
   const articles = getArticleFiles();
   return articles.map((article) => {
@@ -204,14 +215,7 @@ export async function getArticleData(id: string): Promise<Article> {
     };
   }
 
-  const processedContent = await remark()
-    .use(gfm)
-    .use(remarkRehype)
-    .use(rehypeHighlight)
-    .use(rehypeStringify)
-    .process(content);
-
-  const contentHtml = processedContent.toString();
+  const contentHtml = await renderMarkdownToHtml(content);
 
   return {
     id,

@@ -38,3 +38,22 @@ export const markdownStyles = {
   th: 'bg-gray-100 border border-gray-300 px-4 py-2 text-left',
   td: 'border border-gray-300 px-4 py-2',
 };
+
+export type MarkdownStyles = typeof markdownStyles;
+
+// 로그는 짧은 메모라 포스트보다 한 단계 작은 글자와 좁은 여백을 쓴다.
+export const logMarkdownStyles: MarkdownStyles = {
+  ...markdownStyles,
+  content: 'text-gray-700 leading-relaxed [&>*:last-child]:mb-0',
+  h1: 'text-xl font-bold mt-6 mb-2 text-gray-900',
+  h2: 'text-lg font-bold mt-6 mb-2 text-gray-900',
+  h3: 'text-base font-bold mt-4 mb-2 text-gray-900',
+  h4: 'text-base font-bold mt-4 mb-2 text-gray-900',
+  p: 'mb-3 text-[15px]',
+  ul: 'list-disc list-inside mb-3 pl-2 text-[15px]',
+  ol: 'list-decimal list-inside mb-3 pl-2 text-[15px]',
+  li: 'mb-1',
+  pre: 'rounded-lg mb-3 overflow-x-auto',
+  blockquote:
+    'bg-gray-50 border-l-4 border-gray-800 pl-4 py-2 my-3 text-gray-700',
+};

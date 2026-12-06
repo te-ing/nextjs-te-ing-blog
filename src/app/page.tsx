@@ -1,5 +1,6 @@
 import Layout from '@/components/Layout';
 import RecentPosts from '@/components/RecentPosts';
+import RecentLogs from '@/components/log/RecentLogs';
 import FeaturedArticles from '@/components/FeaturedArticles';
 import { Metadata } from 'next';
 
@@ -15,6 +16,9 @@ export const metadata: Metadata = {
   },
 };
 
+// Recent Logs가 GitHub Discussions에서 오므로, 재배포 없이 반영되도록 주기적으로 재생성한다.
+export const revalidate = 600;
+
 export default function Home() {
   return (
     <Layout>
@@ -29,6 +33,7 @@ export default function Home() {
 
           <FeaturedArticles />
           <RecentPosts />
+          <RecentLogs />
         </div>
       </div>
     </Layout>
