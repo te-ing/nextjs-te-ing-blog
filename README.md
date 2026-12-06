@@ -21,7 +21,7 @@
 
 ## 기술 스택
 
-- Next.js 16.0.7
+- Next.js 16
 - TypeScript
 - Tailwind CSS
 - Cursor IDE
@@ -34,6 +34,7 @@
 - 반응형 디자인
 - SEO 최적화 (메타데이터, OpenGraph, Twitter Cards)
 - Giscus 댓글
+- RSS 피드 (`/feed.xml`)
 - 포스트 내 실시간 코드 편집기 (react-live)
 
 ## 포스트 작성 방법

@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { SITE_URL } from '@/config/site';
 import './globals.css';
 import 'highlight.js/styles/atom-one-dark.css';
-
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 
 const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
@@ -21,6 +19,12 @@ export const metadata: Metadata = {
   description: '쉽게 읽을 수 있는 글과 코드를 씁니다.',
   alternates: {
     canonical: '/',
+    types: {
+      'application/rss+xml': '/feed.xml',
+    },
+  },
+  twitter: {
+    card: 'summary',
   },
 };
 
@@ -29,9 +33,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ko">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${geistMono.variable} antialiased`}>
         {children}
         <Analytics />
       </body>
