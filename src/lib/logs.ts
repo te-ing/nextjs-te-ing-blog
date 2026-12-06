@@ -1,4 +1,5 @@
 import { cache } from 'react';
+import { PHASE_PRODUCTION_BUILD } from 'next/constants';
 import { renderGithubMarkdownToHtml } from '@/lib/markdown';
 
 const GITHUB_GRAPHQL_URL = 'https://api.github.com/graphql';
@@ -176,7 +177,17 @@ export const getAllLogs = cache(async (): Promise<Log[]> => {
     return [];
   }
 
-  const discussions = await fetchAllDiscussions(token);
+  let discussions: DiscussionNode[];
+  try {
+    discussions = await fetchAllDiscussions(token);
+  } catch (error) {
+    // 배포된 뒤의 재생성에서는 예외를 그대로 던져 Next.js가 이전 페이지를 유지하게 한다.
+    if (process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD) throw error;
+
+    // 빌드 중에는 로그 조회 실패가 블로그 전체 배포를 막지 않도록 빈 목록으로 넘긴다.
+    console.error('로그를 불러오지 못해 빈 목록으로 빌드합니다.', error);
+    return [];
+  }
   const ownDiscussions = discussions.filter(
     (discussion) => discussion.author?.login === LOG_AUTHOR
   );
