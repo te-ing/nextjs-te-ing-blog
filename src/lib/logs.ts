@@ -75,7 +75,7 @@ export interface Log {
   createdAt: string;
   /** KST 기준 `YYYY-MM` */
   monthKey: string;
-  /** KST 기준 `MM.DD 요일` */
+  /** KST 기준 `YYYY-MM-DD` */
   dateLabel: string;
   tags: string[];
   reactionCount: number;
@@ -94,11 +94,6 @@ const kstDateFormatter = new Intl.DateTimeFormat('en-CA', {
   year: 'numeric',
   month: '2-digit',
   day: '2-digit',
-});
-
-const kstWeekdayFormatter = new Intl.DateTimeFormat('ko-KR', {
-  timeZone: 'Asia/Seoul',
-  weekday: 'short',
 });
 
 async function fetchDiscussionPage(
@@ -152,7 +147,6 @@ async function fetchAllDiscussions(token: string): Promise<DiscussionNode[]> {
 async function toLog(discussion: DiscussionNode): Promise<Log> {
   const createdAt = new Date(discussion.createdAt);
   const [year, month, day] = kstDateFormatter.format(createdAt).split('-');
-  const weekday = kstWeekdayFormatter.format(createdAt);
 
   return {
     number: discussion.number,
@@ -161,7 +155,7 @@ async function toLog(discussion: DiscussionNode): Promise<Log> {
     excerpt: discussion.bodyText.replace(/\s+/g, ' ').trim(),
     createdAt: discussion.createdAt,
     monthKey: `${year}-${month}`,
-    dateLabel: `${month}.${day} ${weekday}`,
+    dateLabel: `${year}-${month}-${day}`,
     tags: discussion.labels?.nodes.map((label) => label.name) ?? [],
     reactionCount: discussion.reactions.totalCount,
     commentCount: discussion.comments.totalCount,

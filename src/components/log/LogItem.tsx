@@ -15,7 +15,7 @@ export default function LogItem({ log }: LogItemProps) {
     >
       <time
         dateTime={log.createdAt}
-        className="sm:w-[72px] shrink-0 text-sm leading-6 text-gray-500 tabular-nums"
+        className="sm:w-[88px] shrink-0 text-sm leading-6 text-gray-500 tabular-nums"
       >
         {log.dateLabel}
       </time>
