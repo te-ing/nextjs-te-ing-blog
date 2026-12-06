@@ -1,5 +1,6 @@
 import { markdownStyles, type MarkdownStyles } from '@/styles/markdown';
 import Link from 'next/link';
+import { getPostListHref } from '@/lib/postFilter';
 
 interface MarkdownContentProps {
   content: string | React.ReactElement;
@@ -33,7 +34,7 @@ export default function MarkdownContent({
             {tags.map((tag) => (
               <Link
                 key={tag}
-                href={`/post?tag=${tag}`}
+                href={getPostListHref({ tag, category: null })}
                 className="px-3 py-1 rounded-full text-sm bg-gray-100 text-gray-800 hover:bg-gray-200 transition-colors"
               >
                 #{tag}

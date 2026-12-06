@@ -1,35 +1,27 @@
 'use client';
 
-import { useCallback } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import type { CategoryCount } from '@/lib/categories';
+import { getPostListHref } from '@/lib/postFilter';
 
 interface CategoryBoxProps {
   categories: CategoryCount[];
   totalCount: number;
+  selectedTag: string | null;
+  selectedCategory: string | null;
 }
 
 export default function CategoryBox({
   categories,
   totalCount,
+  selectedTag,
+  selectedCategory,
 }: CategoryBoxProps) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const selectedCategory = searchParams.get('category');
 
-  const handleCategoryClick = useCallback(
-    (category: string | null) => {
-      const params = new URLSearchParams(searchParams.toString());
-      if (category) {
-        params.set('category', category);
-      } else {
-        params.delete('category');
-      }
-      const query = params.toString();
-      router.push(query ? `/post?${query}` : '/post');
-    },
-    [router, searchParams]
-  );
+  const handleCategoryClick = (category: string | null) => {
+    router.push(getPostListHref({ tag: selectedTag, category }));
+  };
 
   const buttonClass = (isSelected: boolean) =>
     `px-3 py-1 rounded-full text-sm transition-colors ${

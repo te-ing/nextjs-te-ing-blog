@@ -1,30 +1,26 @@
 'use client';
 
-import { useCallback, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { getPostListHref } from '@/lib/postFilter';
 
 interface TagBoxProps {
   tags: string[];
+  selectedTag: string | null;
+  selectedCategory: string | null;
 }
 
-export default function TagBox({ tags }: TagBoxProps) {
+export default function TagBox({
+  tags,
+  selectedTag,
+  selectedCategory,
+}: TagBoxProps) {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const selectedTag = searchParams.get('tag');
   const [showAllTags, setShowAllTags] = useState(false);
 
-  const handleTagClick = useCallback(
-    (tag: string | null) => {
-      const params = new URLSearchParams(searchParams.toString());
-      if (tag) {
-        params.set('tag', tag);
-      } else {
-        params.delete('tag');
-      }
-      router.push(`/post?${params.toString()}`);
-    },
-    [router, searchParams]
-  );
+  const handleTagClick = (tag: string | null) => {
+    router.push(getPostListHref({ tag, category: selectedCategory }));
+  };
 
   return (
     <div className="mb-2">
