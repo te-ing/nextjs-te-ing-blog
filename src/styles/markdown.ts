@@ -56,4 +56,6 @@ export const logMarkdownStyles: MarkdownStyles = {
   pre: 'rounded-lg mb-3 overflow-x-auto',
   blockquote:
     'bg-gray-50 border-l-4 border-gray-800 pl-4 py-2 my-3 text-gray-700',
+  // GitHub가 붙이는 width 속성 때문에 높이 제한 시 비율이 깨지지 않도록 w-auto를 함께 쓴다.
+  img: 'max-w-full w-auto h-auto max-h-[300px] rounded-lg my-4',
 };
