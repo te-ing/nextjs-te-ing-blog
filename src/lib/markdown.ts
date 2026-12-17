@@ -8,6 +8,7 @@ import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
 import { featuredArticles } from '@/config/featured-articles';
+import remarkBreaks from 'remark-breaks';
 import gfm from 'remark-gfm';
 import { compileMDX } from 'next-mdx-remote/rsc';
 import { mdxComponents } from '@/components/mdx/mdx-components';
@@ -153,9 +154,12 @@ function extractDateFromFileName(fileName: string): string {
  * 본문에 직접 쓴 `<br />`, `<img>` 같은 HTML을 살리되, 허용된 태그·속성만 통과시킨다.
  * (Logs는 GitHub Discussions에서 오는 외부 입력이고, 포스트는 초안용 HTML 주석이 노출되면 안 된다.)
  */
-export async function renderMarkdownToHtml(markdown: string): Promise<string> {
+export async function renderMarkdownToHtml(
+  markdown: string,
+  { breaks = false }: { breaks?: boolean } = {}
+): Promise<string> {
   const processedContent = await remark()
-    .use(gfm)
+    .use(breaks ? [gfm, remarkBreaks] : [gfm])
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
     // 하이라이팅이 붙이는 클래스가 걸러지지 않도록 sanitize를 먼저 한다.

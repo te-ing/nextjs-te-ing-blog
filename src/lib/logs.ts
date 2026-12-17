@@ -151,7 +151,8 @@ async function toLog(discussion: DiscussionNode): Promise<Log> {
   return {
     number: discussion.number,
     title: discussion.title,
-    contentHtml: await renderMarkdownToHtml(discussion.body),
+    // GitHub Discussions는 엔터 한 번도 줄바꿈으로 보여주므로 같은 모양으로 맞춘다.
+    contentHtml: await renderMarkdownToHtml(discussion.body, { breaks: true }),
     excerpt: discussion.bodyText.replace(/\s+/g, ' ').trim(),
     createdAt: discussion.createdAt,
     monthKey: `${year}-${month}`,
